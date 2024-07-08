@@ -63,5 +63,5 @@ If that's the case, you can add some description about the contribution, links t
  *
  * // Previous contributors info
  */
-
+```
 Maintainers and reviewers can refuse a Pull Request or ask for modification/improvement. This applies to the header modification as well. 

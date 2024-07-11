@@ -1,6 +1,6 @@
 # How to Create New Issues
 
-Anyone can create new issues to report bugs, flaws, awkward program behavior, or suggest new features for this project. These different kinds of issues are offered via dedicated templates in the ["Issues"](https://github.com/NPerrenoud/heiafr-isc/Data-Cockpit/issues/new/choose) tab of the project.
+Anyone can create new issues to report bugs, flaws, awkward program behavior, or suggest new features for this project. These different kinds of issues are offered via dedicated templates in the ["Issues"](https://github.com/heiafr-isc/Data-Cockpit/issues/new/choose) tab of the project.
 
 ## List of Available Templates
 

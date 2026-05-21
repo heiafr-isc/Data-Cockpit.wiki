@@ -45,7 +45,7 @@ This code requires this only dependency (in the maven dependency coordinates) to
 <dependency>
     <groupId>ch.heia-fr.isc.data-cockpit</groupId>
     <artifactId>experiments</artifactId>
-    <version>1.4.3</version>
+    <version>XXX</version>
     <scope>compile</scope>
 </dependency>
 ```

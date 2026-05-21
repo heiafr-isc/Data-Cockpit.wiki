@@ -18,7 +18,7 @@
 ## Datacockpit documentation
 
 - [[Architecture description]]
-- Usage as a component : 
+- Component documentation : 
   - [[Usage 1: as a data‐lake and visualiser]]
   - [[Usage 2: as an experiment automatisation tool]]
 - Misc specifications

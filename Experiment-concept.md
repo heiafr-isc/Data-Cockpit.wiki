@@ -1,86 +1,195 @@
-## Experiment concept
+# Experiment Concept
 
-The `data-cockpit` uses the concept of `Experiment` to automate the execution of experiment plans. 
+`data-cockpit` uses the concept of an **Experiment** to automate the execution of experiment plans.
 
-Fundamentally, an experiment is nothing else than a java object. But the data-cockpit uses four concepts to create and interact with such objects:
-- the generic java constructor to receive parameters
-- annotations to annotate a constructor and its parameters
-- the Experiment interface
-- datapoints generation
+Fundamentally, an Experiment is simply a Java object. However, `data-cockpit` introduces several conventions and abstractions to standardise how experiments are defined and executed.
 
-### Parametrising the experiment
+The framework relies on four core concepts:
 
-The whole point of the datapoint is to run lot of experiments with different parameters. If an experiment has no parameter, its execution is unique and automating executions makes, in theory, little sense.
+- Standard Java constructors for parameter injection
+- Annotations to describe constructor parameters
+- The `Experiment` interface
+- DataPoint generation
 
-The data-cockpit mandates that experiment objects receive all their parameters are the object construction. This means that the constructor of an experiment class is crucial. Typically, an experiment class constructor will always ressembles to this:
+---
+
+# Parametrising an Experiment
+
+The primary goal of an Experiment is to execute the same logic multiple times with different parameters.
+
+If an experiment has no parameters, its execution is unique, and automating multiple runs becomes much less useful.
+
+For this reason, `data-cockpit` requires that all experiment parameters are provided during object construction.
+
+As a result, the constructor of an Experiment class becomes a central element of the framework.
+
+A typical experiment constructor looks like this:
 
 ```java
 MyExperiment(String param1, int param2, StringProcessor param3) {
-  this.param1 = param1;
-  this.param2 = param2;
-  this.param3 = param3;
+    this.param1 = param1;
+    this.param2 = param2;
+    this.param3 = param3;
 }
 ```
 
-in other words, we receive parameters and we write them down.
+In other words:
 
-### Annotating constructors
+- constructor parameters define the experiment inputs
+- constructor fields store the experiment configuration
 
-To expose the meaning of a parameter, the data-cockpit define an annotation : `ParamName`. This annotation allows to give a name to a parameter, but also a default value, or range of values.
+---
 
-This is an example of annonated experiment, a one that will simply concat a string multiple times (2 times by default) :
+# Annotating Constructor Parameters
 
+To expose the meaning of constructor parameters, `data-cockpit` provides the `@ParamName` annotation.
 
-```java
-    MyConcatExperiment(
-            @ParamName(name="A string") String param1,
-            @ParamName(name="A number of time to concat", default_="2") int param2
-    ) {
-        this.param1 = param1;
-        this.param2 = param2;
-    }
-```
+This annotation allows the framework to associate metadata with parameters, such as:
 
-note that the type of "default_" is always a String, because it is the most generic type in Java. The cockpit will use Integer.parseInt() internally to turn it into an int.
+- a human-readable name
+- a default value
+- a range of possible values
 
-### The `ch.heiafr.isc.datacockpit.tree.experiment_aut.Experiment` interface
-
-Ok, so far we know that we can create experiments as objects, and annotate their constructors to better expose their parameters. But once an experiment has been constructed... it must be conducted. The data-cockpit formalise this by introducing the  Experiment interface. 
-
-In our previous example, this translates into this code :
+Consider the following example:
 
 ```java
-    @Override
-    public void run(AbstractResultsManager abstractResultsManager, AbstractResultsDisplayer abstractResultsDisplayer) throws WrongExperimentException {
-        String result = param1.repeat(param2);
-    }
+MyConcatExperiment(
+        @ParamName(name="Input string")
+        String param1,
+
+        @ParamName(
+                name="Number of concatenations",
+                default_="2"
+        )
+        int param2
+) {
+    this.param1 = param1;
+    this.param2 = param2;
+}
 ```
 
-so the experiment is simply to call `String.repeat` on a string, which will concat the string multiple times.
+This Experiment simply concatenates a string multiple times.
 
-### Datapoints generation concept
+---
 
-Notice that the run method takes two parameters. The first one is a `ch.heiafr.isc.datacockpit.general_libraries.results. AbstractResultsManager` that can collect the [datapoints]([[Datapoint concept]]) that the Experiment will generate.
+## Important Note About `default_`
 
-In our above example, consider that we extract two results from the experiment:
-- the contatenated string itself
+The `default_` attribute is always defined as a `String`.
+
+This is intentional because `String` is the most generic serialisable type in Java annotations.
+
+Internally, `data-cockpit` automatically converts the value to the correct type using parsers such as:
+
+```java
+Integer.parseInt(...)
+```
+
+---
+
+# The `Experiment` Interface
+
+At this point:
+
+- we know how to create Experiments as objects
+- we know how to expose their parameters
+
+However, once an Experiment has been instantiated, it still needs to be executed.
+
+This execution model is formalised through the `Experiment` interface:
+
+```java
+ch.heiafr.isc.datacockpit.tree.experiment_aut.Experiment
+```
+
+In the previous example, the implementation could look like this:
+
+```java
+@Override
+public void run(
+        AbstractResultsManager abstractResultsManager,
+        AbstractResultsDisplayer abstractResultsDisplayer
+) throws WrongExperimentException {
+
+    String result = param1.repeat(param2);
+}
+```
+
+In this example, the Experiment simply calls:
+
+```java
+String.repeat(...)
+```
+
+to concatenate a string multiple times.
+
+---
+
+# DataPoint Generation
+
+Notice that the `run(...)` method receives an instance of:
+
+```java
+AbstractResultsManager
+```
+
+This object is responsible for collecting the [DataPoints]([[Datapoint concept]]) generated during the Experiment execution.
+
+---
+
+## Example
+
+Suppose that the Experiment produces two measurable outputs:
+
+- the concatenated string itself
 - the length of the resulting string
 
-this results in the following code :
+The Experiment can expose these results using a `DataPoint`:
 
 ```java
-    @Override
-    public void run(AbstractResultsManager abstractResultsManager, AbstractResultsDisplayer abstractResultsDisplayer) throws WrongExperimentException {
-        String result = param1.repeat(param2);
-        
-        DataPoint dp = new DataPoint();
-        dp.addProperty("Input string", param1);
-        dp.addProperty("Input number of time to concat", param2);
-        dp.addResultProperty("Output string", result);
-        dp.addResultProperty("Output length", result.length());
-        abstractResultsManager.addDataPoint(dp);
-    }
+@Override
+public void run(
+        AbstractResultsManager abstractResultsManager,
+        AbstractResultsDisplayer abstractResultsDisplayer
+) throws WrongExperimentException {
+
+    String result = param1.repeat(param2);
+
+    DataPoint dp = new DataPoint();
+
+    dp.addProperty("Input string", param1);
+    dp.addProperty("Input number of time to concat", param2);
+
+    dp.addResultProperty("Output string", result);
+    dp.addResultProperty("Output length", result.length());
+
+    abstractResultsManager.addDataPoint(dp);
+}
 ```
 
+---
 
+# Input-space and Output-space Representation
 
+The generated DataPoint can be interpreted as follows.
+
+## Input-space
+
+| Dimension | Value |
+| --- | --- |
+| `Input string` | `param1` |
+| `Input number of time to concat` | `param2` |
+
+## Output-space
+
+| Dimension | Value |
+| --- | --- |
+| `Output string` | `result` |
+| `Output length` | `result.length()` |
+
+---
+
+# Natural Language Interpretation
+
+The generated DataPoint can be expressed as:
+
+> "When the input string is `param1` and the number of concatenations is `param2`, the resulting output string is `result`, and its length is `result.length()`."

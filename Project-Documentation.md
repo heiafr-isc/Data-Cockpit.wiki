@@ -8,9 +8,28 @@ The component diagram below explains how a "client component" can use the dataco
 
 ![Component diagram](assets/usage1/usage1_component.png)
 
-The package diagram below describes how the code is organised (also as maven artefacts)
+The package diagram below describes how the code is organised (also as maven artefacts).
 
 ![Package diagram](assets/usage1/usage1_package.png)
+
+Note that for usage 1, it is sufficient to declare these dependencies only in the client projet :
+
+```xml
+<dependency>
+    <groupId>ch.heia-fr.isc.data-cockpit</groupId>
+    <artifactId>database</artifactId>
+    <version>XXX</version>
+    <scope>compile</scope>
+</dependency>
+
+<dependency>
+    <groupId>ch.heia-fr.isc.data-cockpit</groupId>
+    <artifactId>visualizer</artifactId>
+    <version>XXX</version>
+    <scope>compile</scope>
+</dependency>
+```
+
 
 The class diagram below summarises the main classes used
 

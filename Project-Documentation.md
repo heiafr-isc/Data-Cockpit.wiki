@@ -2,6 +2,8 @@
 
 ## Usage 1: as a data-lake and visualiser
 
+**See also this tutorial : [[Usage 1: Collect and visualise datapoints]]**
+
 The component diagram below explains how a "client component" can use the datacockpit different components
 
 ![Component diagram](assets/usage1/usage1_component.png)

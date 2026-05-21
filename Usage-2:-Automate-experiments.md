@@ -64,5 +64,7 @@ When right clicking on Experiment, one can choose among few Experiments availabl
 
 ### Important to remark
 
-- Since the experiment SquareFunctionExperiment is in package "xxx.yyy", it is important to include "xxx" as the "-p" parameter when launching the Cockpit gui
+- Since the experiment SquareFunctionExperiment is in package "xxx.yyy", it is important to include "xxx" as the `-p` parameter when launching the Cockpit gui. The `-p` parameter will exclude any class whose full name doesn't start with one of the prefix given. Multiple prefixes can be given, they have to separated by `;`.
+
+- The `1:15` string is automatically interpreted by the Cockpit as a range, with integers, from 1 to 15. There are other expressions to defines [Range expressions]([[Range expressions]]).
 

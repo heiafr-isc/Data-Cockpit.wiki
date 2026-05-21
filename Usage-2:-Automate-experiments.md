@@ -41,15 +41,15 @@ public class SquareFunctionExperiment implements Experiment {
 
 Executing this code will first display this dialog :
 
-![Initial dialog](assets/usage1/usage2_viz_example01.png)
+![Initial dialog](assets/usage2/usage2_viz_example01.png)
 
 After clicking on "Create new" this second interface (the real "Cockpit") appears : 
 
-![Cockpit GUI](assets/usage1/usage2_viz_example02.png)
+![Cockpit GUI](assets/usage2/usage2_viz_example02.png)
 
 When right clicking on Experiment, one can choose among few Experiments available. The SquareFunctionExperiment is listed. Its unique constructor can be selected. When everything is "green", one can click "Run" and this results in another interface to appear (see [[Usage 1: Collect and visualise datapoints]])
 
-![Cockpit GUI](assets/usage1/usage2_viz_example1.png)
+![Cockpit GUI](assets/usage2/usage2_viz_example1.png)
 
 ### Important to remark
 

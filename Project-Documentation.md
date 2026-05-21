@@ -4,7 +4,9 @@
 
 The component diagram below explains how a "client component" can use the datacockpit different components
 
-<img width="1130" height="600" alt="usage1_component" src="assets/usage1/usage1_component.png" />
+![Component diagram]((assets/usage1/usage1_component.png)
+
+<img alt="usage1_component" src="assets/usage1/usage1_component.png" />
 
 
 The package diagram below describes how the code is organised (also as maven artefacts)

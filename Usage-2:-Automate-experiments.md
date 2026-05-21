@@ -39,6 +39,17 @@ public class SquareFunctionExperiment implements Experiment {
 }
 ```
 
+This code requires this only dependency (in the maven dependency coordinates) to be registered : 
+
+```xml
+<dependency>
+    <groupId>ch.heia-fr.isc.data-cockpit</groupId>
+    <artifactId>experiments</artifactId>
+    <version>1.4.3</version>
+    <scope>compile</scope>
+</dependency>
+```
+
 Executing this code will first display this dialog :
 
 ![Initial dialog](assets/usage2/usage2_viz_example01.png)

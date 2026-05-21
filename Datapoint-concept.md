@@ -2,7 +2,7 @@
 
 ## DataPoint concept
 
-`data-cockpit` uses the concept of a **DataPoint** to receive and store data.
+The `data-cockpit` uses the concept of a **DataPoint** to receive and store data.
 
 Conceptually, a DataPoint represents a coordinate in a multi-dimensional space. This space is divided into two subspaces:
 

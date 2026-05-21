@@ -9,11 +9,13 @@
 ### Getting started : Datacockpit usages
 - [[Usage 1: Collect and visualise datapoints]]
 - [[Usage 2: Automate experiments]]
+  - [[Use sub-objects to parameter experiments]]
 
 ### Key Concepts
 
 - [[Datapoint concept]]
 - [[Experiment concept]]
+- [[Recursivity concept]]
 
 ## Datacockpit documentation
 

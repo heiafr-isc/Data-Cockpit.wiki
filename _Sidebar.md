@@ -8,8 +8,8 @@
 
 ## Datacockpit repository
 
-[Architecture description]
-[Contributors Guidelines]
-[Setup an Issue]
-[Project Documentation]
+[[Architecture description]]
+[[Contributors Guidelines]]
+[[Setup an Issue]]
+[[Project Documentation]]
 

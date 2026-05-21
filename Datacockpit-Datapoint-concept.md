@@ -1,12 +1,6 @@
-# Use `data-cockpit` as an In-Memory Data Lake and Visualiser
 
-The simplest way to use `data-cockpit` is to collect data and then visualise it.
 
----
-
-# Underlying Concepts
-
-## DataPoint
+## DataPoint concept
 
 `data-cockpit` uses the concept of a **DataPoint** to receive and store data.
 

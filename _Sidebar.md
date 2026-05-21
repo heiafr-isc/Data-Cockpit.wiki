@@ -11,8 +11,10 @@
 
 ## Datacockpit repository
 
-- [[Architecture description]]
 - [[Contributors Guidelines]]
 - [[Setup an Issue]]
-- [[Project Documentation]]
 
+## Datacockpit documentation
+
+- [[Architecture description]]
+- [[Project Documentation]]

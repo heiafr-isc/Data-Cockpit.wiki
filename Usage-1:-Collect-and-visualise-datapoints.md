@@ -32,3 +32,11 @@ Example code :
 
     }
 ```
+
+This code, if executed, will result in this graphical interface popping-up 
+
+![Initial GUI](assets/usage1/usage1_viz_example1.png)
+
+To have the two datapoint visualised, the property "x" should be assigned to the x axis, and the colour should be defined as CONSTANT as shown below. This will plot y as a function of y 
+
+![Initial GUI](assets/usage1/usage1_viz_example2.png)

@@ -1,0 +1,34 @@
+## Collect and visualise datapoints
+
+The simplest usage of the data cockpit is to use it as in-memory data-lake to collect [Data-Points](url) and later visualise them.
+
+This can be done very easily by
+
+1) Creating an datapoint collector (a default implementation is provided : the SmartDataPointCollector)
+2) Adding datapoint to this manager
+3) Creating a DefaultResultDisplayingGUI
+4) Asking this GUI to display the results stored in the collector.
+
+Example code : 
+
+```code
+    public static void main(String[] args) {
+
+        SmartDataPointCollector collector = new SmartDataPointCollector();
+
+        DataPoint dp = new DataPoint();
+        dp.addProperty("x", 2);
+        dp.addResultProperty("y", 4);
+        collector.addDataPoint(dp);
+
+        DataPoint dp2 = new DataPoint();
+        dp2.addProperty("x", 3);
+        dp2.addResultProperty("y", 9);
+        collector.addDataPoint(dp2);
+
+        DefaultResultDisplayingGUI resultDisplayingGUI = new DefaultResultDisplayingGUI();
+
+        resultDisplayingGUI.displayResults(collector);
+
+    }
+```

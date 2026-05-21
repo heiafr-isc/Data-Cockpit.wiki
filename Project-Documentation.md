@@ -4,7 +4,7 @@
 
 The component diagram below explains how a "client component" can use the datacockpit different components
 
-![Component diagram]((assets/usage1/usage1_component.png)
+![Component diagram](assets/usage1/usage1_component.png)
 
 <img alt="usage1_component" src="assets/usage1/usage1_component.png" />
 

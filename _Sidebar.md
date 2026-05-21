@@ -5,7 +5,13 @@
 
 
 ## Datacockpit tutorial
-- [[Datacockpit Datapoint concept]]
+
+### Concepts
+
+- [[Datapoint concept]]
+- [[Experiment concept]]
+
+### Datacockpit usages
 - [[Usage 1: Collect and visualise datapoints]]
 - [[Usage 2: Automate experiments]]
 

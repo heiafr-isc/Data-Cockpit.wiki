@@ -1,6 +1,6 @@
 ## Automate experiments
 
-The second, more advanced usage of the data-cockpit, consists of using it to carry automatically an experiment plan, and to collect the data associated with all these experiments.
+The second, more advanced usage of the data-cockpit, consists of using it to carry automatically an experiment plan, and to collect the data associated with all these experiments. Read the [[Experiment concept]] page for more conceptual information about experiments.
 
 The code below presents how to automate the evaluation of the function f(x) = x^2 for x = 1,2,..,15
 

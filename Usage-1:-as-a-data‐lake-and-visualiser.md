@@ -1,4 +1,4 @@
-# General usage as a component
+
 
 ## Usage 1: as a data-lake and visualiser
 

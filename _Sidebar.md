@@ -24,7 +24,7 @@
 
 - [[Architecture description]]
 - Usage as a component : 
-  - [[Usage 1: as a data-lake and visualiser]]
+  - [[Usage 1: as a data‐lake and visualiser]]
   - [[Usage 2: as an experiment automatisation tool]]
 
 ## Misc specifications

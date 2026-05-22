@@ -10,6 +10,13 @@ The component diagram below explains how a "client code" can use the datacockpit
 
 Note that for usage 2, it is sufficient to declare this dependencies only in the client projet :
 
+
+The class diagram below summarises the main classes used
+
+![Package diagram](assets/usage2/usage2_class.png)
+
+This diagram explains why it is sufficient to import the `experiments` package from the maven dependency space. The other packages will be imported transitively. Note that other internal packages of the datacockpit are not shown.
+
 ```xml
  <dependency>
     <groupId>ch.heia-fr.isc.data-cockpit</groupId>
@@ -18,11 +25,3 @@ Note that for usage 2, it is sufficient to declare this dependencies only in the
     <scope>compile</scope>
 </dependency>
 ```
-
-
-The class diagram below summarises the main classes used
-
-![Package diagram](assets/usage2/usage2_class.png)
-
-
-

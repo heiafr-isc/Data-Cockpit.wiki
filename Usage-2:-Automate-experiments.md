@@ -68,3 +68,7 @@ When right clicking on Experiment, one can choose among few Experiments availabl
 
 - The `1:15` string is automatically interpreted by the Cockpit as a range, with integers, from 1 to 15. There are other expressions to defines [Range expressions]([[Range expressions]]).
 
+
+## Understand the underlying concepts and architecture
+
+Refer to the page [[Usage 1: as a data‐lake and visualiser]] for a more formal documentation with __UML diagrams__ for a deeper understanding of the software architecture 

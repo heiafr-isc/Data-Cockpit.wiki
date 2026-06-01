@@ -43,4 +43,4 @@ To have the two datapoint visualised, the property "x" should be assigned to the
 
 ## Understand the underlying concepts and architecture
 
-Refer to this page : [[Usage 1: as a data‐lake and visualiser]]
+Refer to this page : [[Usage 1: as a data‐lake and visualiser]] for a more formal documentation with __UML diagrams__

@@ -36,8 +36,8 @@ that is provided by the iterator.
 
 ### ExperimentConfigurationCockpit
 
-The same way the `ExperimentExecutionManager` (noted (4)) concretises the ``AbstractEnumerator`` to work with ``Experiment``, the
-``ExperimentConfigurationCockpit`` extends the ``SwingObjectConfigurationAndEnumerator``so that it permits to
+The same way the `ExperimentExecutionManager` (3) concretises the ``AbstractEnumerator`` to work with ``Experiment``, the
+``ExperimentConfigurationCockpit`` (noted (4)) extends the ``SwingObjectConfigurationAndEnumerator``so that it permits to
 create instances of the ``Experiment`` class only. The `ExperimentExecutionManager` is also the one that instanciates the `ExperimentExecutionManager` 
 (relation (b)) and that passes it to its super-constructor so that relation (a) is concretized.
 
@@ -49,11 +49,11 @@ the ``ExperimentExecutionManager`` possesses a relation to this db object. This 
 as the (c) relation. It is an ``AbstractInOutDataManager`` that implements both ``AbstractResultManager`` and 
 ``AdvancedDataRetriver`` interfaces. 
 
-Concretely, the ``ExperimentExecutionManager`` instanciates a ``SmartDataPointCollector`` (relation (d)) that implements this
+Concretely, the ``ExperimentExecutionManager`` instanciates a ``SmartDataPointCollector``  (noted (5) - and see relation (d)) that implements this
 ``AbstractInOutDataManager`` interface. 
 
 Once all experiment have been iterated over, the db object is passed to a ``ResultDisplayService`` the ``ExperimentExecutionManager``
-as access to (relation (e)). The concrete class used to provide a ``ResultDisplayService`` is the ``DefaultResultDisplayingGUI``
+as access to (relation (e)). The concrete class used to provide a ``ResultDisplayService`` is the ``DefaultResultDisplayingGUI`` (noted 6)
 that is instanciated by the ``ExperimentExecutionManager`` (relation (f)).
 
 - A component diagram of the program is available [HERE](https://github.com/heiafr-isc/Data-Cockpit/blob/main/doc/cockpit%20diagramme%20de%20composant%20v1.png)

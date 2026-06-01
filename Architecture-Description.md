@@ -1,43 +1,73 @@
 
-The Data-Cockpit is a set of multiple components held by maven multi-modules project structure. 
+ 
 
-The different modules of the project are meant to be used by using their personal jar library available on Maven Central Repository. 
+## DataCockpit architecture introduction
 
-## Components introduction
+The UML package diagram below shows the general architecture of the Data-Cockpit.
+![General architecture](assets/general_architecture/package_v1.4.3.png)
 
-Each Data-Cockpit component is responsible for particular features and once put all together will form the Data-Cockpit program. 
-Anyone is free to use or not use one or multiple components of the Data-Cockpit in its project. Here stand information about the components : 
+### SwingObjectConfigurationAndEnumerator class
 
+In the version 1.4.3, the ``SwingObjectConfigurationAndEnumerator<X>`` class (noted (1) in the above diagram) in the ``ch.heiafr.isc.datacockpit.tree.gui``
+package is the key class. Its role: permit to the user to graphically define one or more objects of type ``X`` by
+each time picking one or more constructors of the object, and by providing parameters to these constructors. The construction
+is then recursive. 
 
-### Tree Component : 
+Once the user has defined how he or she whishes to construct its objects X, the ``SwingObjectConfigurationAndEnumerator<X>`` 
+functions as an ``Iterator<X>``. 
 
-The Tree component is responsible for the enumeration of all the availible Experiment configuration within the program and will display them by using its own GUI. 
-The ExperimentExecutionManager class is used to start the enumeration of all available Experiment's implementations and should recieve as contructor parameters a Database implementation and a Visualizer implementation in order to make the entire Data-Cockpit works. 
-It's importante to note that the Tree could be used by it's own without any direct dependencies to other components. In such case, the Tree component would only process through the object iteration without any form of data visualization. 
+### AbstractEnumerator and ExperimentExecutionManager
 
+The `ÀbstractEnumerator` class (noted (2) in the above diagram) takes the responsibility to iterate across all objects of type ``X`` provided by 
+the ``SwingObjectConfigurationAndEnumerator``. This is why the later has a reference to the former (shown in the package diagram as "b") 
+and upon clicking on the "Run" button, the ``SwingObjectConfigurationAndEnumerator`` effectively delegates the responsibility of doing
+"something" with all the objects to the `AbstractEnumerator`. The ``AbstractEnumerator`` typically creates one or more threads
+that will "do something" and manages the orchestration of these threads. The exact "something" is not the responsiblity of
+the ``AbstractEnumerator``
 
-### Database Component : 
+#### ExperimentExecutionManager
 
-The Database component registers all the Datapoint object created by the Tree and will manage them in order to redistribute them to the visualizer component or any other visualizer tools a user may have produced. In a standard use of the Data-Cockpit program (when all components are put together), the AbstractResultManager is used with the addDataPoint method API to insert new Datapoints to the Database. If the Database component is used alone, the user is responsible for this implementation. 
+The ``ExperimentExecutionManager`` (noted (3) in the above diagram) extends the ``AbstractEnumerator`` and concretise
+the "something" that is "done" with the iterated objects. Also, these objects are are now ``Experiment`` instances and not the ``X``
+generic. 
 
+In fact, the thing that is being done by the ``ExperimentExecutionManager`` is calling the `run()` method on every ``Experiment``
+that is provided by the iterator.
 
-### Visualizer Component : 
+### ExperimentConfigurationCockpit
 
-The Visualizer component is responsible for Data rendering by using various available graphs. It fetch the content of the Database component and compute the recieved information.
-In order to make it work, the AdvancedDataRetriever should be able to recieve data from a Database component or any other implementation a user could provide. 
+The same way the `ExperimentExecutionManager` (noted (4)) concretises the ``AbstractEnumerator`` to work with ``Experiment``, the
+``ExperimentConfigurationCockpit`` extends the ``SwingObjectConfigurationAndEnumerator``so that it permits to
+create instances of the ``Experiment`` class only. The `ExperimentExecutionManager` is also the one that instanciates the `ExperimentExecutionManager` 
+(relation (b)) and that passes it to its super-constructor so that relation (a) is concretized.
 
+### SmartDataPointCollector and DefaultResultDisplayingGUI
 
-### General_libraries Component: 
+Each time the ``ExperimentExecutionManager`` calls the `run()` method of an experiment, it passes an object of
+``AbstractResultManager`` (the db..) to the experiment object so that this object can store its results. Thus
+the ``ExperimentExecutionManager`` possesses a relation to this db object. This relation is shown on the diagram
+as the (c) relation. It is an ``AbstractInOutDataManager`` that implements both ``AbstractResultManager`` and 
+``AdvancedDataRetriver`` interfaces. 
 
-The General Libraries component is a dedicated module that offers various interfaces used by the three previous Data-Cockpit component. Its main role is to distribute resources to other components and it is holding different utility classes the Data-Cockpit modules rely on. 
-This component allow other component to be free of internal dependencies to the other Data-Cockpit components. When using one of the Data-Cockpit module, the General_libraries ressources will be available through transitive dependency. 
+Concretely, the ``ExperimentExecutionManager`` instanciates a ``SmartDataPointCollector`` (relation (d)) that implements this
+``AbstractInOutDataManager`` interface. 
 
-
-### Experiments : 
-
-This package is not following the same definition as the other components as it is not a module designed for release. The Experiment module is offered with this project in order to demonstrate a full use of the Data-Cockpit with a first Experiment implementation. It serves as an entryoint for the overall program. 
-
-In order to take a good start with the Data-Cockpit program, checking out the Experiments module content is a good first approach. The idea is to let the users create there own Experiment implementations in there. 
-
+Once all experiment have been iterated over, the db object is passed to a ``ResultDisplayService`` the ``ExperimentExecutionManager``
+as access to (relation (e)). The concrete class used to provide a ``ResultDisplayService`` is the ``DefaultResultDisplayingGUI``
+that is instanciated by the ``ExperimentExecutionManager`` (relation (f)).
 
 - A component diagram of the program is available [HERE](https://github.com/heiafr-isc/Data-Cockpit/blob/main/doc/cockpit%20diagramme%20de%20composant%20v1.png)
+
+## Component orientation
+
+The data-cockpit implements to some extent a component-oriented architecture. Two relatively independent components are visible
+in the above package diagram:
+- The Database component
+- The "global_gui" component
+
+These two components could be replaced by other components providing the same interface. 
+
+The version 1.4.3 has started to divide the logic related to the experiments (the ``experiments.entrypoint`` package and the 
+class ``ExperimentConfigurationCockpit``) from the one related to the iteration (the ``tree`` package). Both form
+independent components with distinct jars, but the presence of the ``ExperimentExecutionManager`` class in the ``tree`` package
+makes this division incomplete. Version 2.0.0 will solve this issue.

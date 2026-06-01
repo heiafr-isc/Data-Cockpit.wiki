@@ -1,6 +1,6 @@
 ## Collect and visualise datapoints
 
-The simplest usage of the data cockpit is to use it as in-memory data-lake to collect [Data-Points](url) and later visualise them.
+The simplest usage of the data cockpit is to use it as in-memory data-lake to collect [Data-Points](Datapoint-concept.md) and later visualise them.
 
 This can be done very easily by
 
